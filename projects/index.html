@@ -221,11 +221,6 @@ Kintan Saha | Reinforcement Learning &amp; Computer Vision Research
             
               
                 
-                <li class="nav-item ">
-                  <a class="nav-link" href="/myportfolio/skills/">skills
-                    
-                  </a>
-                </li>
               
             
           
@@ -281,6 +276,7 @@ Kintan Saha | Reinforcement Learning &amp; Computer Vision Research
             
               
                 
+                <li class="nav-item"><a class="nav-link" href="/myportfolio/seminars/">ml theory series</a></li>
                 <li class="nav-item ">
                   <a class="nav-link" href="/myportfolio/music/">music
                     
@@ -320,6 +316,38 @@ Kintan Saha | Reinforcement Learning &amp; Computer Vision Research
   <article>
     <div class="projectcontainer">
   <div class="tab-content active">
+    <h3>Length Optimization in Conformal Prediction with Conditional Guarantees</h3>
+    <p><em>Aug 2026 – Present | Advisor: Prof. Wang Chi Cheung (National University of Singapore)</em></p>
+    <p>Studying generalization guarantees for group-conditional conformal prediction, including finite-sample bounds on prediction-set coverage and excess length. This work reformulates minimum-length prediction-set construction as a bilevel optimization problem.</p>
+    <div class="tags">
+      <span>Conformal Prediction</span>
+      <span>Conditional Coverage</span>
+      <span>Bilevel Optimization</span>
+    </div>
+  </div>
+  <div class="tab-content">
+    <h3>Development of Advantage-based Algorithms (V-SHARE)</h3>
+    <p><em>May 2026 – Aug 2026 | Advisors: Prof. Dominik Baumann and Prof. Joni Pajarinen (Aalto University)</em></p>
+    <p>Developed V-SHARE, an advantage-based reinforcement learning algorithm using importance-weighted Bellman-residual correction. Established almost-sure and finite-time convergence guarantees under Markovian sampling through contractive stochastic approximation. Characterized the contraction–variance tradeoff and analyzed a two-timescale variant with vanishing perturbations.</p>
+    <p><a href="https://arxiv.org/abs/2610.21448" target="_blank" rel="noopener noreferrer">Read the preprint</a></p>
+    <div class="tags">
+      <span>Reinforcement Learning</span>
+      <span>Stochastic Approximation</span>
+      <span>Convergence Guarantees</span>
+    </div>
+  </div>
+  <div class="tab-content">
+    <h3>Non-asymptotic Analysis of Average-reward Q-learning with Options</h3>
+    <p><em>Nov 2025 – Apr 2026 | Advisor: Prof. Debabrota Basu (Inria Scool, University of Lille)</em></p>
+    <p>Established J-step span-seminorm contractions for inter- and intra-option Bellman operators. Developed estimators based on approximately greedy decisions from empirical Bellman operators, and extended the convergence analysis to biased updates and hierarchical reward machines. This work was accepted at EWRL 2026.</p>
+    <p><a href="https://arxiv.org/abs/2610.20347" target="_blank" rel="noopener noreferrer">Read the preprint</a></p>
+    <div class="tags">
+      <span>Hierarchical Reinforcement Learning</span>
+      <span>Average-reward Q-learning</span>
+      <span>Convergence Analysis</span>
+    </div>
+  </div>
+  <div class="tab-content">
     <h3>Reliable Critics: Monotonic Improvement and Convergence Guarantees for Reinforcement Learning</h3>
     <p>
       <em>May 2025 – Present | Advisor:  <a href="https://sites.google.com/site/gugancth/" rel="external nofollow noopener" target="_blank">Prof Gugan Thoppe</a> and <a href="https://ece.iisc.ac.in/~aditya/" rel="external nofollow noopener" target="_blank">Prof. Aditya Gopalan</a></em>
@@ -384,21 +412,26 @@ The paper can be found <a href="https://arxiv.org/abs/2507.15906" rel="external 
   </div>
   <br>
   <div class="tabs">
-    <button class="tab-button active" data-tab="0">1</button>
-    <button class="tab-button" data-tab="1">2</button>
-    <button class="tab-button" data-tab="2">3</button>
-    <button class="tab-button" data-tab="1">4</button>
+    <button class="tab-button active" data-tab="0" aria-label="NUS conformal prediction project">1</button>
+    <button class="tab-button" data-tab="1" aria-label="Aalto V-SHARE project">2</button>
+    <button class="tab-button" data-tab="2" aria-label="Average-reward Q-learning with options project">3</button>
+    <button class="tab-button" data-tab="3" aria-label="Reliable Critics project">4</button>
+    <button class="tab-button" data-tab="4" aria-label="3D Gaussian Splatting deblurring project">5</button>
+    <button class="tab-button" data-tab="5" aria-label="Uncertainty-aware alignment project">6</button>
+    <button class="tab-button" data-tab="6" aria-label="HinglishEval project">7</button>
   </div>
 </div>
 <script>
-  const tabButtons = document.querySelectorAll(".tab-button");
-  const tabContents = document.querySelectorAll(".tab-content");
-  tabButtons.forEach((btn, idx) => {
+  const projectContainer = document.querySelector(".projectcontainer");
+  const tabButtons = projectContainer.querySelectorAll(".tab-button");
+  const tabContents = projectContainer.querySelectorAll(".tab-content");
+  tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
+      const tabIndex = Number(btn.dataset.tab);
       tabButtons.forEach(b => b.classList.remove("active"));
       tabContents.forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
-      tabContents[idx].classList.add("active");
+      tabContents[tabIndex].classList.add("active");
     });
   });
 </script>

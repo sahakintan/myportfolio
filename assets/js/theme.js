@@ -278,21 +278,47 @@ let determineComputedTheme = () => {
 };
 
 let initTheme = () => {
+  if (window.themeInitialized) return;
+  window.themeInitialized = true;
+
+  // Older generated pages include the theme script but not the dark stylesheet.
+  const lightHighlight = document.getElementById("highlight_theme_light");
+  if (lightHighlight && !document.getElementById("highlight_theme_dark")) {
+    const darkHighlight = document.createElement("link");
+    darkHighlight.id = "highlight_theme_dark";
+    darkHighlight.rel = "stylesheet";
+    darkHighlight.href = lightHighlight.href.replace("jekyll-pygments-themes-github", "jekyll-pygments-themes-native");
+    darkHighlight.media = "none";
+    document.head.appendChild(darkHighlight);
+  }
+
   let themeSetting = determineThemeSetting();
 
   setThemeSetting(themeSetting);
 
-  // Add event listener to the theme toggle button.
-  document.addEventListener("DOMContentLoaded", function () {
-    const mode_toggle = document.getElementById("light-toggle");
-
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
-    });
-  });
+  const wireThemeToggle = () => {
+    let modeToggle = document.getElementById("light-toggle");
+    if (!modeToggle) {
+      const navbar = document.querySelector(".navbar-nav");
+      if (!navbar) return;
+      const item = document.createElement("li");
+      item.className = "toggle-container";
+      item.innerHTML = '<button id="light-toggle" title="Change theme" aria-label="Change theme"><i class="ti ti-sun-moon" id="light-toggle-system"></i><i class="ti ti-moon-filled" id="light-toggle-dark"></i><i class="ti ti-sun-filled" id="light-toggle-light"></i></button>';
+      navbar.appendChild(item);
+      modeToggle = item.querySelector("button");
+    }
+    modeToggle.addEventListener("click", toggleThemeSetting);
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wireThemeToggle, { once: true });
+  } else {
+    wireThemeToggle();
+  }
 
   // Add event listener to the system theme preference change.
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
     applyTheme();
   });
 };
+
+document.addEventListener("DOMContentLoaded", initTheme, { once: true });

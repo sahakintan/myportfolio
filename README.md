@@ -1,3 +1,7 @@
+> This repository publishes the checked-in HTML. See [SITE_SETUP.md](SITE_SETUP.md)
+> for local preview and deployment; the al-folio instructions below describe the
+> original Jekyll source setup.
+
 # al-folio
 
 <div align="center">
